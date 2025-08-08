@@ -1,0 +1,7 @@
+To enable this plugin, add to solrconfig.xml:
+
+<queryParser name="parallelPostFilter" class="com.example.solr.parallelfilter.ParallelValidationQParserPlugin"/>
+
+Use in queries:
+
+fq={!parallelPostFilter field=id pf.batchSize=512 pf.threads=8 pf.validatorClass=com.example.solr.parallelfilter.AllowAllValidator}
